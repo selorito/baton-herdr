@@ -1,35 +1,31 @@
-# baton-herdr
+<p align="center">
+  <img src="docs/assets/readme/logo.svg" alt="Baton Herdr logo: a conductor raising a baton in front of a crowd" width="220">
+</p>
 
-[![Get it on Agensi](https://img.shields.io/badge/Get%20it%20on-Agensi-2563eb)](https://www.agensi.io/r/SELMANZDEMIR?to=/skills/baton-never-lose-a-claude-code-task-to-usage-limits)
-[![CI](https://github.com/selorito/baton-herdr/actions/workflows/ci.yml/badge.svg)](https://github.com/selorito/baton-herdr/actions/workflows/ci.yml)
-[![Release](https://img.shields.io/github/v/release/selorito/baton-herdr)](https://github.com/selorito/baton-herdr/releases/latest)
-[![License: BUSL-1.1](https://img.shields.io/badge/license-BUSL--1.1-blue.svg)](LICENSE)
-[![Python 3.12+](https://img.shields.io/badge/python-3.12%2B-blue.svg)](pyproject.toml)
-[![Rust 1.98+](https://img.shields.io/badge/rust-1.98%2B-orange.svg)](Cargo.toml)
+<h1 align="center">baton-herdr</h1>
 
-## Licensing
+<p align="center">
+  Queue the work. Walk away.
+</p>
 
-From version 1.5.0, baton is source-available under the
-[Business Source License 1.1](LICENSE): you may read, copy, modify and test the code, but
-not use it in production. Production use needs the
-[commercial license](LICENSE-COMMERCIAL.md), which you can buy on
-[Agensi](https://www.agensi.io/r/SELMANZDEMIR). Each version becomes Apache-2.0 four years
-after it is published.
-
-baton 1.4.0 and earlier stay under [Apache-2.0](https://github.com/selorito/baton-herdr/blob/v1.4.0/LICENSE).
-The files in `fixtures/herdr/` are herdr's, under its own Apache-2.0 license.
-
-![baton running a task on the real Claude Code, with the approval asked and given on Telegram](docs/assets/baton-demo.gif)
-
-A real run: Claude Code adds a function and its test, baton asks on Telegram before the
-tests run, and the task completes. Sped-up parts are marked in the picture.
-
-The full demo video (39 s): https://youtu.be/n8ng7doyO1A
+<p align="center">
+  <a href="https://www.agensi.io/r/SELMANZDEMIR?to=/skills/baton-never-lose-a-claude-code-task-to-usage-limits"><img src="https://img.shields.io/badge/Get%20it%20on-Agensi-2563eb" alt="Get it on Agensi"></a>
+  <a href="https://github.com/selorito/baton-herdr/actions/workflows/ci.yml"><img src="https://github.com/selorito/baton-herdr/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="https://github.com/selorito/baton-herdr/releases/latest"><img src="https://img.shields.io/github/v/release/selorito/baton-herdr" alt="Release"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-BUSL--1.1-blue.svg" alt="License: BUSL-1.1"></a>
+  <a href="pyproject.toml"><img src="https://img.shields.io/badge/python-3.12%2B-blue.svg" alt="Python 3.12+"></a>
+  <a href="Cargo.toml"><img src="https://img.shields.io/badge/rust-1.98%2B-orange.svg" alt="Rust 1.98+"></a>
+</p>
 
 **Coding agents that keep working while you are away.** baton runs a queue of coding tasks on
 Claude Code, Codex CLI and OpenCode in [herdr](https://github.com/herdrdev/herdr), several at
 once, and keeps them moving: when an agent hits its usage limit, crashes or stalls, baton
 resumes the task or hands it to another agent, and tells you on Telegram.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/readme/handoff-dark.webp">
+  <img alt="An example run on three lanes. Claude Code starts the task at 13:10 and hits its usage limit at 14:02. baton passes the task to Codex, which is told what was already done and finishes at 14:31. Claude Code stays limited until 16:30; OpenCode is free, next in line" src="docs/assets/readme/handoff-light.webp">
+</picture>
 
 | | |
 |---|---|
@@ -40,10 +36,22 @@ resumes the task or hands it to another agent, and tells you on Telegram.
 | **Spends the right budget** | Agents chosen by what each has left; routine steps on a cheaper model, moved up when they fail. |
 | **Safe to leave alone** | Risky commands ask you first, secrets are masked, and every decision is in an event log with its reason. |
 
+> **License:** source-available from 1.5.0 (BUSL-1.1). Production use needs a
+> [commercial license](LICENSE-COMMERCIAL.md); see [Licensing](#licensing).
+
 > **Easiest way to run it:** get the [baton skill on Agensi](https://www.agensi.io/r/SELMANZDEMIR?to=/skills/baton-never-lose-a-claude-code-task-to-usage-limits).
 > Your coding agent installs baton with checked downloads, runs `baton doctor` and fixes what
 > it finds, connects the Telegram bot, and queues, cancels and retargets tasks for you.
 > Updates included, and buying it keeps baton maintained.
+
+## See it run
+
+![baton running a task on the real Claude Code, with the approval asked and given on Telegram](docs/assets/baton-demo.gif)
+
+A real run: Claude Code adds a function and its test, baton asks on Telegram before the
+tests run, and the task completes. Sped-up parts are marked in the picture.
+
+The full demo video (39 s): https://youtu.be/n8ng7doyO1A
 
 ![baton handing a task from Claude Code to Codex in herdr](docs/assets/demo.gif)
 
@@ -68,6 +76,11 @@ Other herdr tools cover parts of this:
 
 baton does the recovery across agents on its own. Its decisions are plain, tested code,
 and each one is recorded with its reason in an event log.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/readme/recovery-dark.webp">
+  <img alt="What baton does when an agent stops. Usage limit with another agent free: the next agent takes over. Every agent limited: wait for the first reset, then resume the same session. Crash: resume the same session, twice per task, then ask you. Stall, nothing moving for 15 minutes: resume the same session. A question or a risky command: ask on Telegram and hold the task" src="docs/assets/readme/recovery-light.webp">
+</picture>
 
 ## Quickstart
 
@@ -102,6 +115,11 @@ baton task add "power function" -C ~/src/calc -i "Add power(a, b) to calc.py wit
 
 ## How it works
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/readme/how-dark.webp">
+  <img alt="You ask from Telegram or the terminal. batond, one Python process, holds the queue, budget, recovery and policy. It writes each decision to an append-only SQLite event log, then types into the agents' panes in herdr. baton-detect, in Rust, reads each screen and reports the state back to batond" src="docs/assets/readme/how-light.webp">
+</picture>
+
 batond is one Python process. It opens panes in herdr and types into them through herdr's
 socket API, the way you would. It reads each agent's screen to know what the agent is
 doing:
@@ -124,8 +142,16 @@ done notice, with the file and function behind each step.
 
 `just bench` runs baton's own loop, scheduler, detection and recovery against simulated
 agents, on simulated time. It uses 50 one-task worlds per scenario and seed 1
-([full results](bench/results/2026-10-05-2.md); the model and its limits are in
+([full results](bench/results/2026-10-17.md); the model and its limits are in
 [bench/README.md](bench/README.md)).
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/readme/results-dark.webp">
+  <img alt="Benchmark on simulated agents, 50 runs of each case; finished without a person and median time back to work. Usage limit: 100 %, 6.0 s. Crash: 86 %, 4.7 s. Hang: 100 %, 14.5 min. Both agents limited in turn: 100 %, 11.6 min. Every agent limited: 100 %, 26 min. Slow answer: 100 %, no false alarm. A ten-task queue takes 2 h 22 min one task at a time and 47 min with the default two sessions per agent" src="docs/assets/readme/results-light.webp">
+</picture>
+
+<details>
+<summary>The full table, and what the figures mean</summary>
 
 | Scenario | Done without a person | Stop → work goes on (median) | Steps redone per stop |
 |---|---:|---:|---:|
@@ -143,12 +169,15 @@ agents, on simulated time. It uses 50 one-task worlds per scenario and seed 1
   tokens both stay still for 15 minutes ([ADR 0014](docs/adr/0014-stall-detection.md)).
   That is longer than either agent's own request timeout. Before this rule, only the
   one-hour turn timeout caught hangs ([earlier results](bench/results/2026-10-05.md)).
-- **Budget-aware choice**, measured on 30 queues of ten tasks with Claude's window 40–80 %
+- **Budget-aware choice**, measured before parallel work
+  ([that run](bench/results/2026-10-05-2.md)) on 30 queues of ten tasks with Claude's window 40–80 %
   used:
   - with `claude_window_tokens` set, mid-task limits dropped from 30 to 7, and counted
     tokens fell by 1.9 %;
   - with a 20 % reserve, limits dropped to 0, and tokens fell by 3.5 %;
   - learning the cap from a limit alone changed nothing within one window.
+
+</details>
 
 These are baton's mechanics under a stated model, not measurements of real agents.
 
@@ -198,6 +227,11 @@ once, and only after baton has verified the pane still hosts that agent session
 ([ADR 0009](docs/adr/0009-remote-operator-actions.md)).
 
 ## Projects from Telegram
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/readme/project-dark.webp">
+  <img alt="You send /new with your request. An agent plans at most eight steps. You press Start, or cancel. Agents build, with independent steps side by side and then merged. The finished project comes back on Telegram with a link and a screenshot" src="docs/assets/readme/project-light.webp">
+</picture>
 
 ```
 /new a one-page website for my cafe, with the menu and opening hours
@@ -364,6 +398,11 @@ before. `baton doctor` checks Ollama and the model.
 
 ## Policy
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/readme/policy-dark.webp">
+  <img alt="Who answers a permission prompt. baton, anywhere: commands that only read, such as ls, cat and git status. baton, in folders you trust: tests and builds, such as pytest and make. You, on Telegram: rm, git push, --force, curl, sudo and anything no rule matches. A chained command is split and its strictest part wins" src="docs/assets/readme/policy-light.webp">
+</picture>
+
 Agents ask before running shell commands. baton answers the harmless ones itself and sends
 you the rest ([ADR 0013](docs/adr/0013-permission-policy.md)).
 
@@ -400,7 +439,8 @@ on one line). File edits, wrapped Codex commands and OpenCode prompts still come
 
 ## Limitations and terms
 
-- **Linux only.** One machine. Tasks run side by side, two sessions per agent by default
+- **One machine.** Linux and WSL1 are supported; WSL2, macOS and native Windows are beta
+  ([support matrix](docs/INSTALL.md)). Tasks run side by side, two sessions per agent by default
   (ADR 0017), but never two in one directory.
 - **Screen reading.** baton reads agents' screens. A new agent version can change a screen
   baton relies on; the rules are tested against recorded screens in `fixtures/`, so a
@@ -436,9 +476,6 @@ governed by its vendor's terms; read them before you let baton run unattended:
 ## Roadmap
 
 - **Next:**
-  - a natural-language assistant in Telegram on a local model (Ollama): ask "why is t-42
-    stuck?", or describe a project in words and confirm it on a card
-    ([ADR 0021](docs/adr/0021-natural-language-assistant.md), proposed);
   - record Codex 0.160's working screen, so baton tells its idle without herdr's help.
 - **After v1:** Gemini CLI; a web panel and REST API, each with its own ADR.
 
@@ -480,7 +517,7 @@ Details: [docs/ROADMAP.md](docs/ROADMAP.md).
   keys in CI.
 - **Reproducible benchmark.** The real loop runs on simulated time, so the same seed gives
   the same report ([bench/](bench/README.md)).
-- **Decisions on record:** [ADRs 0001–0016](docs/adr/README.md). Examples:
+- **Decisions on record:** [ADRs 0001–0025](docs/adr/README.md). Examples:
   - automation boundaries ([0005](docs/adr/0005-automation-boundaries.md));
   - attempt identity vs. location ([0006](docs/adr/0006-attempt-identity-and-location.md));
   - remote actions ([0009](docs/adr/0009-remote-operator-actions.md));
@@ -599,7 +636,14 @@ of CI.
 - Guidelines for coding agents: [CLAUDE.md](CLAUDE.md).
 - Changes: [CHANGELOG.md](CHANGELOG.md).
 
-## License
+## Licensing
 
-Business Source License 1.1 from 1.5.0 ([LICENSE](LICENSE)); 1.4.0 and earlier
-are Apache-2.0. See [Licensing](#licensing).
+From version 1.5.0, baton is source-available under the
+[Business Source License 1.1](LICENSE): you may read, copy, modify and test the code, but
+not use it in production. Production use needs the
+[commercial license](LICENSE-COMMERCIAL.md), which you can buy on
+[Agensi](https://www.agensi.io/r/SELMANZDEMIR). Each version becomes Apache-2.0 four years
+after it is published.
+
+baton 1.4.0 and earlier stay under [Apache-2.0](https://github.com/selorito/baton-herdr/blob/v1.4.0/LICENSE).
+The files in `fixtures/herdr/` are herdr's, under its own Apache-2.0 license.

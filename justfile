@@ -60,6 +60,10 @@ bench *ARGS:
     cargo build --release --locked -p baton-detect
     BATON_DETECT_BIN=target/release/baton-detect PYTHONPATH=bench uv run python -m baton_bench {{ARGS}}
 
+# Redraw the README's figures (docs/assets/readme) from tools/readme-figures/figures.html.
+readme-figures:
+    uv run --no-project --with playwright --with pillow python tools/readme-figures/render.py
+
 # Regenerate the JSON Schemas in schemas/ after deliberately changing a contract model.
 schemas:
     uv run python -c "from pathlib import Path; from baton_herdr.core.schemas import write_all; write_all(Path('schemas'))"
