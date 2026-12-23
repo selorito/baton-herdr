@@ -88,7 +88,7 @@ On Linux, WSL or macOS (Windows without WSL: `install.ps1`, beta), with the agen
 installed and signed in to once by you:
 
 ```bash
-curl -fsSLO https://raw.githubusercontent.com/selorito/baton-herdr/v1.4.0/install.sh
+curl -fsSLO https://raw.githubusercontent.com/selorito/baton-herdr/v1.5.1/install.sh
 bash install.sh     # uv, herdr (checksum checked) and baton; asks before each step
 ```
 

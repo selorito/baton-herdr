@@ -11,10 +11,21 @@ is:
 
 ## [Unreleased]
 
+## [1.5.1] - 2026-12-23
+
+No change to baton itself: the install command now installs the current version.
+
+### Fixed
+
+- **The documented install command installed 1.4.0.** Each tag's install scripts still named
+  the version before it, because a wheel's SHA-256 was only known after its release. The
+  release now builds the wheel with a fixed uv, which gives the same file every time, so the
+  scripts in the 1.5.1 tag install 1.5.1 and check it against its own SHA-256. The release
+  job stops before publishing when they do not match (`tools/release/check-pins.sh`).
+
 ### Changed
 
-- **The install scripts install 1.5.0 by default**, its wheel checked against a pinned
-  SHA-256.
+- The README has figures, in light and dark, and the new logo (`tools/readme-figures`).
 
 ## [1.5.0] - 2026-11-26
 

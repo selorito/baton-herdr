@@ -45,7 +45,7 @@ Nothing needs `sudo` or administrator rights. Everything goes under your home di
 ## Linux and macOS
 
 ```bash
-curl -fsSLO https://raw.githubusercontent.com/selorito/baton-herdr/v1.4.0/install.sh
+curl -fsSLO https://raw.githubusercontent.com/selorito/baton-herdr/v1.5.1/install.sh
 less install.sh          # read what it does first: it is short
 bash install.sh
 ```
@@ -90,7 +90,7 @@ Native Windows is new in 1.4. It passes baton's whole test suite and an end-to-e
 Windows 11, but has not been used day to day yet. In PowerShell (not as administrator):
 
 ```powershell
-Invoke-WebRequest https://raw.githubusercontent.com/selorito/baton-herdr/v1.4.0/install.ps1 -OutFile install.ps1
+Invoke-WebRequest https://raw.githubusercontent.com/selorito/baton-herdr/v1.5.1/install.ps1 -OutFile install.ps1
 notepad install.ps1      # read what it does first
 powershell -ExecutionPolicy Bypass -File install.ps1
 ```
