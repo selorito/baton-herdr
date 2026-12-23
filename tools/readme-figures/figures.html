@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>baton README figures</title>
+<style>
+@font-face{font-family:Sofia;src:url(fonts/sofia-sans-latin-wght-normal.woff2);font-weight:1 1000}
+@font-face{font-family:SofiaX;src:url(fonts/sofia-sans-extra-condensed-latin-wght-italic.woff2);font-weight:1 1000;font-style:italic}
+@font-face{font-family:JB;src:url(fonts/jetbrains-mono-latin-wght-normal.woff2);font-weight:100 800}
+/* Grounds match GitHub's own page colours, so a figure sits in the page without a box. */
+:root{--ground:#fff;--ink:#2b0b14;--mute:#6e585d;--tint:#f8eeee;--rule:#e2cfd2;
+  --track:#7a1730;--track2:#641026;--line:#fff3e2;--on:#fff;--onmute:#f2cfd3;
+  --baton:#ffb938;--baton-ink:#955800;--bib:#fff8ee;--bibink:#2b0b14}
+:root[data-theme=dark]{--ground:#0d1117;--ink:#faf0ee;--mute:#b8a8ab;--tint:#24161b;--rule:#46303a;
+  --track:#84193a;--track2:#6b122d;--baton-ink:#ffb938}
+*{box-sizing:border-box;margin:0}
+body{background:var(--ground);width:1240px}
+figure{width:1240px;padding:18px 20px 22px;background:var(--ground);color:var(--ink);
+  font:500 22px/1.32 Sofia,sans-serif;position:relative}
+h2{font:italic 850 72px/.95 SofiaX,sans-serif;letter-spacing:-.005em}
+.lede{color:var(--mute);font-size:23px;margin:8px 0 24px;max-width:1200px;text-wrap:balance}
+svg{display:block;overflow:visible;font-family:Sofia,sans-serif}
+h3{font:italic 800 38px/1 SofiaX,sans-serif}
+code,.m{font-family:JB,monospace;font-size:19px;font-weight:500}
+b{font-weight:750}
+.x{font:italic 800 34px SofiaX,sans-serif}
+.note{color:var(--mute);font-size:20px;margin-top:16px}
+/* track pieces */
+.tr{fill:var(--track)}.tr2{fill:var(--track2)}.ln{stroke:var(--line);stroke-width:3;fill:none}
+.bt{stroke:var(--baton);stroke-width:13;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.off{stroke:var(--onmute);stroke-width:4;stroke-dasharray:3 13;stroke-linecap:round;fill:none}
+.bib{fill:var(--bib)}.pin{fill:var(--track)}
+.on{fill:var(--on)}.onm{fill:var(--onmute)}.ink{fill:var(--ink)}.mu{fill:var(--mute)}.bi{fill:var(--bibink)}
+.s21{font-size:21px}.s20{font-size:20px}.sb{font-weight:700}
+/* recovery */
+.rec{display:grid;grid-template-columns:300px 330px 1fr;row-gap:8px}
+.rec>div{display:flex;flex-direction:column;justify-content:center;height:112px}
+.rec .why{padding-right:22px}.rec .what{padding-left:28px;border-bottom:1.5px solid var(--rule)}
+.rec .why{border-bottom:1.5px solid var(--rule)}
+.rec p{color:var(--mute);font-size:21px}
+/* policy */
+.pol{display:grid;grid-template-columns:1fr 1fr 1.18fr;gap:0}
+.pol section{padding:24px 26px 26px;min-height:330px;background:var(--tint)}
+.pol section+section{border-left:3px solid var(--ground)}
+.pol .me{background:var(--track);color:var(--on)}
+.pol p{margin:8px 0 18px;color:var(--mute);font-size:21px}.pol .me p{color:var(--onmute)}
+.pol ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px 10px}
+.pol li{font:500 19px/1 JB;background:var(--ground);padding:9px 11px}
+.pol .me li{background:var(--track2);color:var(--on)}
+.tap{display:flex;gap:10px;margin-top:22px}
+.tap span{flex:1;text-align:center;font-weight:750;padding:12px 0;background:var(--baton);color:#2b0b14}
+.tap span+span{background:var(--bib);color:var(--bibink)}
+.split{margin-top:16px;display:flex;align-items:center;gap:18px;font-size:21px}
+/* board */
+.brd{display:grid;grid-template-columns:690px 1fr;background:#3b0a18;color:#fff}
+.brd table{border-collapse:collapse;width:100%}
+.brd .l{padding:24px 28px 26px}.brd .r{padding:24px 30px 26px;border-left:3px solid var(--ground)}
+.brd th{font-weight:500;color:#e3b9bf;text-align:right;font-size:19px;padding-bottom:8px;vertical-align:bottom;line-height:1.15}
+.brd th:first-child,.brd td:first-child{text-align:left}
+.brd td{border-top:1.5px solid #632437;padding:7px 0;text-align:right;font-size:22px;vertical-align:middle;height:62px}
+.brd .n{font:italic 800 46px/1 SofiaX;color:#ffc65c;white-space:nowrap}
+.brd .n i{font-size:28px;color:#fff;font-weight:700;margin-left:3px}
+.brd small{display:block;font-size:18.5px;color:#e3b9bf;line-height:1.2}
+</style>
+<body>
+
+<!-- 1. The hand-off -->
+<figure id="handoff">
+<h2>The agent stops. The task doesn’t.</h2>
+<p class="lede">An example run, with nobody watching. Claude Code hits its usage limit partway through; baton hands the work to Codex and tells you on Telegram.</p>
+<svg width="1200" height="452" viewBox="0 0 1200 452">
+  <rect class="tr" width="1200" height="390"/>
+  <!-- takeover zone -->
+  <rect class="tr2" x="548" y="0" width="172" height="390"/>
+  <path class="ln" d="M0 1.5H1200M0 130H1200M0 260H1200M0 388.5H1200"/>
+  <path d="M548 14l22 14-22 14zM548 144l22 14-22 14zM720 14l-22 14 22 14zM720 144l-22 14 22 14z" fill="var(--line)"/>
+  <!-- finish -->
+  <g id="fin"></g>
+  <path class="ln" d="M190 0V390" />
+  <!-- runs -->
+  <path class="off" d="M600 65H1080"/>
+  <path class="bt" d="M190 65H556C616 65 640 195 706 195H1096"/>
+  <circle cx="190" cy="65" r="13" fill="var(--baton)"/>
+  <!-- bibs -->
+  <g id="bibs"></g>
+  <text class="on s21 sb" x="222" y="42">Works on the task</text>
+  <text class="onm s20" x="222" y="104">First in your preference order</text>
+  <text class="onm s20" x="762" y="42">Limited until 16:30</text>
+  <text class="on s21 sb" x="762" y="172">Picks up where it stopped</text>
+  <text class="onm s20" x="762" y="234">Told what was already done</text>
+  <text class="onm s20" x="222" y="332">Free. Next in line if Codex stops too.</text>
+  <!-- clock -->
+  <g class="mu" style="font:italic 750 30px SofiaX"><text x="190" y="430" text-anchor="middle">13:10</text><text x="634" y="430" text-anchor="middle" fill="var(--baton-ink)">14:02, limit hit</text><text x="1118" y="430" text-anchor="middle">14:31, done</text></g>
+</svg>
+</figure>
+
+<!-- 2. Recovery -->
+<figure id="recovery">
+<h2>Whatever stops an agent, there’s a next move</h2>
+<p class="lede">Each one is plain, tested code, written to the event log with its reason before it happens.</p>
+<div class="rec" id="rec"></div>
+</figure>
+
+<!-- 3. Policy -->
+<figure id="policy">
+<h2>Who answers the permission prompt?</h2>
+<p class="lede">baton answers the harmless ones. The rest reach your phone, and the agent waits.</p>
+<div class="pol">
+<section><h3>baton, anywhere</h3><p>Commands that only read.</p><ul><li>ls</li><li>cat</li><li>grep</li><li>git status</li><li>git diff</li></ul></section>
+<section><h3>baton, in folders you trust</h3><p>Tests and builds. They run the project’s own code, so trusting it is your call.</p><ul><li>pytest</li><li>cargo test</li><li>npm test</li><li>make</li></ul></section>
+<section class="me"><h3>You, on Telegram</h3><p>Deletes, pushes, downloads, sudo, and anything no rule matches.</p><ul><li>rm</li><li>git push</li><li>--force</li><li>curl</li><li>sudo</li></ul><div class="tap"><span>Approve</span><span>Deny</span></div></section>
+</div>
+<div class="split"><code style="background:var(--tint);padding:9px 13px">pytest &amp;&amp; git push</code><span>A chained command is split, and its strictest part wins. This one asks you.</span></div>
+</figure>
+
+<!-- 4. Project from a phone -->
+<figure id="project">
+<h2>A project from your phone</h2>
+<p class="lede">You write one message and approve the plan. Nothing is built before that.</p>
+<svg width="1200" height="386" viewBox="0 34 1200 386">
+  <!-- lanes -->
+  <path d="M0 178H560C590 178 600 118 630 118H880C910 118 920 178 950 178H1200V278H950C920 278 910 338 880 338H630C600 338 590 278 560 278H0Z" fill="var(--track)"/>
+  <path class="ln" d="M632 228H878"/>
+  <path class="bt" d="M44 228H560C600 228 600 173 640 173H870C910 173 910 228 950 228H1110M560 228C600 228 600 283 640 283H870C910 283 910 228 950 228"/>
+  <g id="fin2"></g>
+  <g id="stops"></g>
+  <!-- your messages, above the track -->
+  <g>
+    <path d="M0 40H330V128H62L44 150V128H0Z" fill="var(--tint)"/>
+    <text class="ink m" x="18" y="77">/new a one-page site</text><text class="ink m" x="18" y="107">for my cafe</text>
+    <path d="M382 72H518V128H468L450 150V128H382Z" fill="var(--baton)"/>
+    <text x="450" y="108" text-anchor="middle" style="font-weight:750;font-size:23px" fill="#2b0b14">Start</text>
+    <path d="M942 40H1200V128H1128L1110 150V128H942Z" fill="var(--tint)"/>
+    <text class="ink sb s21" x="960" y="77">Project done</text><text class="mu s20" x="960" y="106">Link and screenshot</text>
+  </g>
+  <!-- below -->
+  <g class="ink x"><text x="0" y="324">You ask</text><text x="190" y="324">An agent plans</text><text x="400" y="324">You approve</text><text x="640" y="380">Agents build</text><text x="1010" y="324">It comes back</text></g>
+  <g class="mu s20"><text x="0" y="354">In your own words</text><text x="190" y="354">Eight steps</text><text x="190" y="380">at most</text><text x="400" y="354">Or cancel</text><text x="640" y="410">Independent steps side by side, then merged</text><text x="1010" y="354">On Telegram</text></g>
+</svg>
+</figure>
+
+<!-- 5. How it works -->
+<figure id="how">
+<h2>How it works</h2>
+<p class="lede">baton types into terminal panes the way you would. It never touches your agents’ credentials.</p>
+<svg width="1200" height="520" viewBox="0 0 1200 520">
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="var(--ink)"/></marker></defs>
+  <!-- you -->
+  <rect x="0" y="0" width="232" height="336" fill="var(--tint)"/>
+  <text class="ink x" x="22" y="44">You</text>
+  <text class="ink s21 sb" x="22" y="112">Telegram</text><text class="mu s20" x="22" y="139">Approve, answer,</text><text class="mu s20" x="22" y="164">start, stop</text>
+  <text class="ink s21 sb" x="22" y="238">Terminal</text><text class="ink m" x="22" y="268">baton task add</text><text class="ink m" x="22" y="296">baton status</text>
+  <!-- batond -->
+  <rect class="tr" x="372" y="0" width="330" height="336"/>
+  <text class="on x" x="396" y="44">batond</text><text class="onm s20" x="396" y="74">One Python process</text>
+  <g class="on s21"><text x="396" y="130"><tspan class="sb">Queue</tspan>  what can run now</text><text x="396" y="178"><tspan class="sb">Budget</tspan>  who has quota left</text><text x="396" y="226"><tspan class="sb">Recovery</tspan>  what to do next</text><text x="396" y="274"><tspan class="sb">Policy</tspan>  may it run this?</text></g>
+  <path stroke="var(--onmute)" stroke-opacity=".45" stroke-width="1.5" d="M396 146H678M396 194H678M396 242H678"/>
+  <!-- herdr -->
+  <rect x="842" y="0" width="358" height="336" fill="none" stroke="var(--ink)" stroke-width="3"/>
+  <text class="ink x" x="864" y="44">herdr</text><text class="mu s20" x="944" y="43">terminal panes</text>
+  <g id="panes"></g>
+  <!-- detect -->
+  <rect x="842" y="404" width="358" height="112" fill="var(--tint)"/>
+  <text class="ink x" x="864" y="444">baton-detect</text><text class="mu s20" x="864" y="473">Rust. Reads the screen: working,</text><text class="mu s20" x="864" y="498">blocked, limited, crashed</text>
+  <!-- log -->
+  <rect x="0" y="404" width="702" height="112" fill="var(--tint)"/><rect x="0" y="404" width="702" height="8" fill="var(--baton)"/>
+  <text class="ink x" x="22" y="450">Event log</text><text class="mu s20" x="150" y="449">append-only SQLite, the only source of truth</text>
+  <text class="ink m" x="22" y="492" style="font-size:18px">attempt.interrupted  task.agent_chosen  attempt.started</text>
+  <!-- arrows -->
+  <g stroke="var(--ink)" stroke-width="3" fill="none"><path marker-end="url(#a)" d="M232 104H366"/><path marker-end="url(#a)" d="M372 164H238"/><path marker-end="url(#a)" d="M702 104H836"/><path marker-end="url(#a)" d="M1021 336V398"/><path marker-end="url(#a)" d="M842 460H772V262H708"/><path marker-end="url(#a)" d="M537 336V398"/></g>
+  <g class="mu s20" text-anchor="middle"><text x="302" y="92">asks</text><text x="302" y="192">notices</text><text x="769" y="92">types</text></g>
+  <text class="mu s20" x="1036" y="376">screen</text><text class="mu s20" x="552" y="376">writes first, then acts</text><text class="mu s20" x="784" y="376">state</text>
+</svg>
+</figure>
+
+<!-- 6. Results -->
+<figure id="results">
+<h2>How often it needs you</h2>
+<p class="lede">baton’s real loop against simulated agents on simulated time: 50 runs of each case.</p>
+<div class="brd">
+<div class="l"><table>
+<tr><th>What goes wrong<th>Finished<br>without&nbsp;you<th style="width:185px">Back to work,<br>median</tr>
+<tr><td>Usage limit, another agent free<td class="n">100<i>%</i><td class="n">6.0<i>s</i></tr>
+<tr><td>Crash, one to three times<small>A third crash goes to you, by design</small><td class="n">86<i>%</i><td class="n">4.7<i>s</i></tr>
+<tr><td>Hang: “working”, but nothing moves<td class="n">100<i>%</i><td class="n">14.5<i>min</i></tr>
+<tr><td>Both agents limited in turn<td class="n">100<i>%</i><td class="n">11.6<i>min</i></tr>
+<tr><td>Every agent limited<small>Resumes 35 s after the first reset</small><td class="n">100<i>%</i><td class="n">26<i>min</i></tr>
+<tr><td>Slow answer, not a hang<td class="n">100<i>%</i><td style="font-size:20px;color:#e3b9bf">no false alarm</tr>
+</table></div>
+<div class="r"><h3>Ten tasks, done sooner</h3><p style="color:#e3b9bf;font-size:20px;margin:8px 0 22px">Median time to finish the same queue</p><div id="bars"></div></div>
+</div>
+<p class="note">Simulated agents, seed 1. These measure baton’s mechanics, not real models. Reproduce with <code>just bench</code>.</p>
+</figure>
+
+<script>
+const $=s=>document.querySelector(s);
+const chk=(x,y,h,c=13,n=3)=>{let o=`<rect x="${x}" y="${y}" width="${c*n}" height="${h}" fill="#fff"/>`;for(let r=0;r*c<h;r++)for(let k=0;k<n;k++)if((r+k)%2)o+=`<rect x="${x+k*c}" y="${y+r*c}" width="${c}" height="${Math.min(c,h-r*c)}" fill="#2b0b14"/>`;return o};
+const bib=(x,y,w,h,t,s=32)=>`<rect class="bib" x="${x}" y="${y}" width="${w}" height="${h}"/>`+[[9,9],[w-9,9],[9,h-9],[w-9,h-9]].map(p=>`<circle class="pin" cx="${x+p[0]}" cy="${y+p[1]}" r="3"/>`).join('')+`<text class="bi" x="${x+w/2}" y="${y+h/2+s*.33}" text-anchor="middle" style="font:italic 850 ${s}px SofiaX">${t}</text>`;
+$('#fin').innerHTML=chk(1098,0,390,13,3);
+$('#fin2').innerHTML=chk(1090,178,100,12.5,3);
+$('#bibs').innerHTML=bib(20,32,150,66,'Claude Code')+bib(20,162,150,66,'Codex')+bib(20,292,150,66,'OpenCode');
+$('#stops').innerHTML=[[44,1],[240,0],[450,1]].map(([x,y])=>`<circle cx="${x}" cy="228" r="17" fill="${y?'var(--baton)':'#fff'}" stroke="#fff" stroke-width="5"/>`).join('');
+$('#panes').innerHTML=[['Claude Code','limited until 16:30',0],['Codex','working on t-42',1],['OpenCode','idle',0]].map(([n,t,a],i)=>{const y=68+i*86;return `<rect x="864" y="${y}" width="314" height="72" fill="${a?'var(--track)':'var(--tint)'}"/>`+(a?`<rect x="864" y="${y}" width="10" height="72" fill="var(--baton)"/>`:'')+`<text class="${a?'on':'ink'} s21 sb" x="888" y="${y+30}">${n}</text><text class="${a?'onm':'mu'} s20" x="888" y="${y+56}">${t}</text>`}).join('');
+// recovery rows: [why, detail, mini-track, what, detail]
+const L='<path class="off" ',B='<path class="bt" ';
+const stop=x=>`<path d="M${x} 38v36" stroke="#fff" stroke-width="7" stroke-linecap="round"/>`;
+const rows=[
+['Usage limit','Another agent has quota',`<path class="ln" d="M0 56H330"/>${L}d="M150 30H318"/>${B}d="M14 30H110C150 30 150 82 190 82H314"/>`,'The next agent takes over','With a note of the work already in the directory.'],
+['Every agent limited','No quota anywhere',`${L}d="M128 56H222"/>${B}d="M14 56H110"/>${B}d="M240 56H314"/>`,'Wait for the first reset, then go on','Same session, about 35 seconds after the limit lifts.'],
+['Crash','The agent’s process is gone',`${stop(150)}${B}d="M14 56H128"/>${B}d="M172 56H314"/>`,'Resume the same session','Twice per task. After that, baton asks you.'],
+['Stall','Nothing moves for 15 min',`${B}d="M14 56H128"/><circle cx="160" cy="56" r="17" fill="none" stroke="#fff" stroke-width="5"/><path d="M160 46v10l7 5" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>${B}d="M192 56H314"/>`,'Resume the same session','Long enough not to mistake a slow answer for a hang.'],
+['A question for you','Or a risky command',`${B}d="M14 56H120"/><path d="M142 26H222V72H190L176 88V72H142Z" fill="#fff"/><text x="182" y="60" text-anchor="middle" class="bi" style="font:italic 850 34px SofiaX">you</text>${B}d="M244 56H314"/>`,'Ask on Telegram, and hold the task','Tap a button or reply. Your answer goes to that prompt only.']];
+$('#rec').innerHTML=rows.map(r=>`<div class="why"><h3>${r[0]}</h3><p>${r[1]}</p></div><div><svg width="330" height="112"><rect class="tr" width="330" height="112"/>${r[2]}</svg></div><div class="what"><h3>${r[3]}</h3><p>${r[4]}</p></div>`).join('');
+$('#bars').innerHTML=[['One task at a time','2 h 22 min',141.6],['One per agent','68 min',68],['Two per agent, the default','47 min',46.7,1],['Three per agent','35 min',35.4]].map(([n,t,v,d])=>`<div style="margin-bottom:17px"><div style="display:flex;justify-content:space-between;font-size:21px;margin-bottom:5px;${d?'font-weight:750':''}"><span>${n}</span><span>${t}</span></div><div style="height:22px;background:#54162780"><div style="height:22px;width:${v/141.6*100}%;background:${d?'#ffb938':'#c9707e'}"></div></div></div>`).join('');
+</script>
+</body>
+</html>
