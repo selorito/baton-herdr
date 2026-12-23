@@ -32,6 +32,9 @@ just check           # lint, format, types, import contracts, Python and Rust te
   (`UPDATE_GOLDEN=1 uv run pytest tests/integration/test_classify_golden.py`); the diff
   shows what changed.
 - User-visible changes get a line under `[Unreleased]` in `CHANGELOG.md`.
+- A release needs its wheel's SHA-256 in `install.sh` and `install.ps1` before the tag. Last,
+  after every other change: `uvx uv@0.13.10 build --wheel --out-dir /tmp/wheel`, then
+  `tools/release/check-pins.sh <version> /tmp/wheel/*.whl` prints it and says what is missing.
 
 baton is under the Business Source License 1.1 ([LICENSE](LICENSE)), and licenses for
 production use are sold. A pull request can be merged only if its author agrees, in the
